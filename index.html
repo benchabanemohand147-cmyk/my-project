@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foreign Cuisine - Restaurant Gastronomique</title>
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #D4AF37; /* Gold */
+      --dark-bg: #0D0D0D;
+      --card-bg: #1A1A1A;
+      --text-color: #F5F5F5;
+      --accent-color: #8B0000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body { font-family: 'Poppins', sans-serif; background-color: var(--dark-bg); color: var(--text-color); overflow-x: hidden; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+    /* Parallax Hero Section */
+    .hero {
+      height: 80vh;
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border-bottom: 2px solid var(--primary-color);
+      padding: 0 20px;
+    }
+    .hero h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; color: var(--primary-color); letter-spacing: 3px; margin-bottom: 8px; }
+    .hero p { font-size: 1.1rem; font-style: italic; color: #ddd; }
+
+    /* Gallery Section */
+    .section-title { text-align: center; font-family: 'Cinzel', serif; color: var(--primary-color); margin: 40px 0 20px; font-size: 2.2rem; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; padding: 0 5%; }
+    .gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; border: 1px solid #333; transition: transform 0.4s ease; display:block; }
+    .gallery img:hover { transform: scale(1.05); border-color: var(--primary-color); }
+
+    /* Menu Section */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 20px 5%; }
+    .menu-card { background: var(--card-bg); border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #2A2A2A; cursor: pointer; transition: 0.3s; display:flex; flex-direction:column; }
+    .menu-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+    .menu-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; display:block; }
+    .menu-card h3 { margin: 15px 0 5px; color: var(--primary-color); }
+    .menu-card .price { font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; }
+    .btn { background: var(--primary-color); color: #000; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+    .btn:hover { background: #fff; }
+
+    /* Video Section */
+    .video-section { text-align: center; margin: 50px 0; }
+    .video-container { display: none; margin-top: 20px; justify-content:center; }
+    .video-container iframe { width: 80%; max-width:900px; height: 450px; border-radius: 10px; border: 2px solid var(--primary-color); }
+
+    /* Map & Info Section */
+    .location-container { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 5%; background: #141414; }
+    .map, .info { flex: 1; min-width: 300px; }
+    .map img { width: 100%; border-radius: 8px; border: 1px solid #333; display:block; }
+    .info h3 { color: var(--primary-color); margin-bottom: 15px; }
+
+    /* Cart & Checkout Modal */
+    .cart-btn-container { text-align: center; margin: 40px 0; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .modal[aria-hidden="false"] { display:flex; }
+    .modal-content { background: var(--card-bg); padding: 30px; border-radius: 10px; width: 100%; max-width: 600px; border: 1px solid var(--primary-color); position: relative; outline: none; }
+    .modal-content input, .modal-content select { width: 100%; padding: 10px; margin: 10px 0; background: #222; border: 1px solid #444; color: #fff; border-radius: 5px; }
+    .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #fff; background: transparent; border: none; }
+
+    /* Reviews Section */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; padding: 20px 5%; }
+    .review-card { background: #151515; padding: 15px; border-radius: 8px; border-left: 3px solid var(--primary-color); }
+    .review-card .stars { color: var(--primary-color); margin-bottom: 5px; }
+
+    /* Footer & Contact */
+    footer { background: #050505; text-align: center; padding: 30px; border-top: 1px solid #222; margin-top: 50px; }
+    .social-links a { color: var(--text-color); font-size: 1.1rem; margin: 0 10px; transition: 0.3s; display:inline-block; }
+    .social-links a:hover { color: var(--primary-color); }
+
+    /* Admin Panel Floating Button & View */
+    .admin-toggle { position: fixed; bottom: 20px; left: 20px; background: var(--accent-color); color: white; padding: 12px 20px; border-radius: 30px; cursor: pointer; z-index: 999; font-weight: bold; border: none; }
+    #admin-panel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 2000; padding: 40px; overflow-y: auto; }
+
+    /* Responsive fixes for mobile (disable fixed background) */
+    @media (max-width: 768px) {
+      .hero { background-attachment: scroll; background-position: center top; padding: 40px 10px; height: 55vh; }
+      .hero h1 { font-size: 2.4rem; }
+      .video-container iframe { width: 100%; height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN BUTTON -->
+  <button class="admin-toggle" id="adminToggle" aria-controls="admin-panel" aria-expanded="false"><i class="fas fa-user-shield" aria-hidden="true"></i> Espace Admin</button>
+
+  <!-- HERO SECTION -->
+  <header class="hero" role="banner">
+    <h1>FOREIGN CUISINE</h1>
+    <p>Une Expérience Gastronomique Inoubliable</p>
+  </header>
+
+  <!-- AMBIANCE GALLERY (5 Photos) -->
+  <h2 class="section-title">Notre Restaurant</h2>
+  <div class="gallery" id="gallery" aria-live="polite">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="Ambiance 1">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Ambiance 2">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Ambiance 3">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Ambiance 4">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=80" alt="Ambiance 5">
+  </div>
+
+  <!-- MENU SECTION -->
+  <h2 class="section-title">Notre Menu</h2>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Menu items are rendered by JS to avoid inline-event pitfalls -->
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section">
+    <button class="btn" id="videoToggle" aria-controls="videoContainer" aria-expanded="false"><i class="fas fa-play" aria-hidden="true"></i> Cliquer pour regarder la vidéo du restaurant</button>
+    <div class="video-container" id="videoContainer" aria-hidden="true">
+      <iframe loading="lazy" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video du restaurant" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- LOCATION & MAP SECTION -->
+  <h2 class="section-title">Localisation & Région</h2>
+  <div class="location-container">
+    <div class="map">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=600&q=80" alt="Carte Localisation">
+    </div>
+    <div class="info">
+      <h3>À propos de notre emplacement</h3>
+      <p>Situé au cœur de la ville, notre restaurant offre un cadre élégant avec un accès facile et un parking sécurisé. Venez vivre une expérience culinaire raffinée dans un quartier calme et prestigieux.</p>
+    </div>
+  </div>
+
+  <!-- CART ACTION -->
+  <div class="cart-btn-container">
+    <button class="btn" id="openCheckoutBtn" style="padding: 15px 40px; font-size: 1.1rem;" aria-haspopup="dialog"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Appuyez pour acheter / commander (<span id="cart-count">0</span>)</button>
+  </div>
+
+  <!-- REVIEWS SECTION (15 Reviews Placeholder) -->
+  <h2 class="section-title">Avis de nos Clients</h2>
+  <div class="reviews-grid" id="reviewsGrid" aria-live="polite"></div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="checkoutTitle">
+    <div class="modal-content" tabindex="-1">
+      <button class="close-btn" id="checkoutClose" aria-label="Fermer la fenêtre">&times;</button>
+      <h3 id="checkoutTitle">Formulaire de Commande</h3>
+      <form id="orderForm">
+        <input type="text" id="custName" placeholder="Nom Complet" required aria-label="Nom complet">
+        <input type="text" id="custAddress" placeholder="Adresse de livraison" required aria-label="Adresse de livraison">
+        <input type="tel" id="custPhone" placeholder="Numéro de Téléphone" required aria-label="Numéro de téléphone">
+        <select id="paymentMethod" aria-label="Méthode de paiement">
+          <option value="cod">Paiement à la livraison (COD)</option>
+        </select>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Confirmer la commande</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DISH GALLERY MODAL -->
+  <div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="galleryTitle">
+    <div class="modal-content" tabindex="-1" style="text-align: center;">
+      <button class="close-btn" id="galleryClose" aria-label="Fermer la fenêtre">&times;</button>
+      <h3 id="galleryTitle" style="color: var(--primary-color); margin-bottom: 15px;"></h3>
+      <div id="galleryImages" style="display: flex; gap: 10px; overflow-x: auto;"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Contact Direct: <strong>0542684133 (WhatsApp)</strong></p><br>
+    <div class="social-links" role="contentinfo">
+      <a href="#"><i class="fab fa-facebook" aria-hidden="true"></i> hounar bn</a>
+      <a href="#"><i class="fab fa-instagram" aria-hidden="true"></i> hounar_bn</a>
+      <a href="#"><i class="fab fa-tiktok" aria-hidden="true"></i> hounar bn</a>
+      <a href="mailto:hounarbn123@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> hounarbn123@gmail.com</a>
+    </div>
+    <p style="margin-top: 20px; font-size: 0.8rem; color: #666;">&copy; 2026 Foreign Cuisine. Tous droits réservés.</p>
+  </footer>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="admin-panel" aria-hidden="true">
+    <h2 style="color: var(--primary-color); margin-bottom: 20px;">Tableau de Bord Admin (Google Login)</h2>
+    <p style="margin-bottom: 20px;">Connecté en tant que: <strong>Hounar BN (Google Account)</strong></p>
+
+    <div style="background: #111; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+      <h3>Statistiques des Commandes</h3>
+      <p>Total des commandes reçues: <strong id="totalOrdersCount">0</strong></p>
+    </div>
+
+    <h3>Commandes en attente</h3>
+    <div id="ordersList" style="margin-top: 15px;"></div>
+
+    <button class="btn" style="margin-top: 30px; background: red; color: white;" id="closeAdminBtn">Fermer le panneau</button>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Data (server-side would be better for real app)
+    const MENU_ITEMS = [
+      { id: 'viande', title: 'Viande Grillée', price: 300, images: ['https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80','https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80' },
+      { id: 'pizza', title: 'Pizza Artisanale', price: 330, images: ['https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80','https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80' },
+      { id: 'frites', title: 'Pommes Frites', price: 250, images: ['https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80' },
+      { id: 'salade', title: 'Salade Fraîche', price: 500, images: ['https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80' },
+      { id: 'sushi', title: 'Sushi Premium', price: 2500, images: ['https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80' },
+      { id: 'riz', title: 'Riz Chinois', price: 1200, images: ['https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    // State stored in localStorage so reloads keep the cart/orders
+    let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
+    let orders = JSON.parse(localStorage.getItem('fc_orders') || '[]');
+
+    // Helpers for persistence + UI
+    function saveState() {
+      localStorage.setItem('fc_cart', JSON.stringify(cart));
+      localStorage.setItem('fc_orders', JSON.stringify(orders));
+    }
+
+    function updateCartCount() {
+      document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    // Render menu items (avoid inline event pitfalls)
+    const menuGrid = document.getElementById('menuGrid');
+    MENU_ITEMS.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'menu-card';
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.setAttribute('aria-label', item.title + ' — Cliquez pour voir la galerie');
+      card.innerHTML = `
+        <img loading="lazy" src="${item.img}" alt="${item.title}">
+        <h3>${item.title}</h3>
+        <div class="price">${item.price} DZD</div>
+        <div style="margin-top:auto;">
+          <button class="btn view-btn" data-id="${item.id}" aria-label="Voir ${item.title}">Voir</button>
+          <button class="btn order-btn" data-id="${item.id}" aria-label="Commander ${item.title}" style="margin-left:8px;">Commander</button>
+        </div>
+      `;
+      // click on card shows gallery
+      card.addEventListener('click', () => openItemGallery(item));
+      // keyboard accessibility
+      card.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openItemGallery(item); }});
+      menuGrid.appendChild(card);
+    });
+
+    // Event delegation for buttons inside menu cards
+    menuGrid.addEventListener('click', (e) => {
+      const viewBtn = e.target.closest('.view-btn');
+      if(viewBtn) {
+        e.stopPropagation();
+        const item = MENU_ITEMS.find(i => i.id === viewBtn.dataset.id);
+        if(item) openItemGallery(item);
+        return;
+      }
+      const orderBtn = e.target.closest('.order-btn');
+      if(orderBtn) {
+        e.stopPropagation();
+        const item = MENU_ITEMS.find(i => i.id === orderBtn.dataset.id);
+        if(item) addToCart(item.title, item.price);
+        return;
+      }
+    });
+
+    // Add To Cart
+    function addToCart(itemName, price) {
+      cart.push({ itemName, price });
+      updateCartCount();
+      saveState();
+      // small unobtrusive feedback
+      showToast(itemName + " ajouté au panier!");
+    }
+
+    // small toast system (non-blocking)
+    function showToast(msg) {
+      let t = document.createElement('div');
+      t.textContent = msg;
+      t.style = 'position:fixed;right:20px;bottom:80px;background:#000;padding:10px 14px;border-radius:8px;border:1px solid var(--primary-color);color:#fff;z-index:3000;opacity:0;transition:opacity .2s';
+      document.body.appendChild(t);
+      requestAnimationFrame(()=> t.style.opacity = 1);
+      setTimeout(()=> { t.style.opacity = 0; setTimeout(()=> t.remove(), 250); }, 2000);
+    }
+
+    updateCartCount();
+
+    // Toggle Video
+    const videoToggle = document.getElementById('videoToggle');
+    const videoContainer = document.getElementById('videoContainer');
+    videoToggle.addEventListener('click', () => {
+      const shown = videoContainer.style.display === 'flex';
+      videoContainer.style.display = shown ? 'none' : 'flex';
+      videoContainer.setAttribute('aria-hidden', shown ? 'true' : 'false');
+      videoToggle.setAttribute('aria-expanded', (!shown).toString());
+    });
+
+    // Dish Gallery
+    const galleryModal = document.getElementById('galleryModal');
+    const galleryClose = document.getElementById('galleryClose');
+    function openItemGallery(item) {
+      document.getElementById('galleryTitle').innerText = item.title;
+      const imgContainer = document.getElementById('galleryImages');
+      imgContainer.innerHTML = '';
+      item.images.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.loading = 'lazy';
+        img.alt = item.title;
+        img.style = "width:200px;height:150px;object-fit:cover;border-radius:5px;display:block;";
+        imgContainer.appendChild(img);
+      });
+      openModal(galleryModal);
+    }
+    galleryClose.addEventListener('click', () => closeModal(galleryModal));
+
+    // Checkout Modal logic
+    const checkoutModal = document.getElementById('checkoutModal');
+    const openCheckoutBtn = document.getElementById('openCheckoutBtn');
+    const checkoutClose = document.getElementById('checkoutClose');
+    openCheckoutBtn.addEventListener('click', () => {
+      if(cart.length === 0) { showToast("Votre panier est vide!"); return; }
+      openModal(checkoutModal);
+    });
+    checkoutClose.addEventListener('click', () => closeModal(checkoutModal));
+
+    // Modal helpers: open/close, overlay click, ESC close, focus management, body scroll lock
+    function openModal(modal) {
+      modal.setAttribute('aria-hidden','false');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      const first = modal.querySelector('.modal-content');
+      if(first) first.focus();
+    }
+    function closeModal(modal) {
+      modal.setAttribute('aria-hidden','true');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    // close on overlay click
+    document.querySelectorAll('.modal').forEach(mod => {
+      mod.addEventListener('click', (e) => {
+        if(e.target === mod) closeModal(mod);
+      });
+    });
+    // ESC closes any open modal/panel
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        document.querySelectorAll('.modal[aria-hidden="false"]').forEach(m => closeModal(m));
+        if(document.getElementById('admin-panel').style.display === 'block') toggleAdminPanel(false);
+      }
+    });
+
+    // Submit Order
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newOrder = {
+        id: Date.now(),
+        name: document.getElementById('custName').value,
+        address: document.getElementById('custAddress').value,
+        phone: document.getElementById('custPhone').value,
+        items: [...cart],
+        status: 'En attente',
+        createdAt: new Date().toISOString()
+      };
+      orders.push(newOrder);
+      cart = [];
+      updateCartCount();
+      saveState();
+      closeModal(checkoutModal);
+      showToast("Merci d'avoir choisi notre restaurant ! Votre commande a été reçue.");
+      renderAdminOrders();
+      // reset form
+      document.getElementById('orderForm').reset();
+    });
+
+    // Admin Panel Functions
+    const adminToggle = document.getElementById('adminToggle');
+    const adminPanel = document.getElementById('admin-panel');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    adminToggle.addEventListener('click', () => toggleAdminPanel());
+    closeAdminBtn.addEventListener('click', () => toggleAdminPanel(false));
+    function toggleAdminPanel(forceState) {
+      const isOpen = adminPanel.style.display === 'block';
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+      adminPanel.style.display = shouldOpen ? 'block' : 'none';
+      adminPanel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+      adminToggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      // update stats when opened
+      if(shouldOpen) {
+        renderAdminOrders();
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function renderAdminOrders() {
+      const list = document.getElementById('ordersList');
+      document.getElementById('totalOrdersCount').innerText = orders.length;
+      list.innerHTML = '';
+
+      if(orders.length === 0) { list.innerHTML = '<p>Aucune commande pour le moment.</p>'; return; }
+
+      orders.forEach(order => {
+        const wrapper = document.createElement('div');
+        wrapper.style = 'background:#222;padding:15px;border-radius:8px;margin-bottom:10px;border-left:4px solid var(--primary-color);';
+        wrapper.innerHTML = `
+          <p><strong>Client:</strong> ${escapeHtml(order.name)} (${escapeHtml(order.phone)})</p>
+          <p><strong>Adresse:</strong> ${escapeHtml(order.address)}</p>
+          <p><strong>Statut:</strong> <span data-status="${order.id}">${escapeHtml(order.status)}</span></p>
+          <div style="margin-top:10px;">
+            <button class="btn accept-btn" data-id="${order.id}" style="background:green;color:white;">Accepté</button>
+            <button class="btn refuse-btn" data-id="${order.id}" style="background:orange;color:white;margin-left:8px;">Refusé</button>
+            <button class="btn delete-btn" data-id="${order.id}" style="background:red;color:white;margin-left:8px;">Supprimer</button>
+          </div>
+        `;
+        list.appendChild(wrapper);
+      });
+    }
+
+    // Admin actions (event delegation)
+    document.getElementById('ordersList').addEventListener('click', (e) => {
+      const id = e.target.dataset.id;
+      if(!id) return;
+      if(e.target.classList.contains('accept-btn')) updateOrderStatus(Number(id), 'Acceptée');
+      if(e.target.classList.contains('refuse-btn')) updateOrderStatus(Number(id), 'Refusée');
+      if(e.target.classList.contains('delete-btn')) deleteOrder(Number(id));
+    });
+
+    function updateOrderStatus(id, status) {
+      const order = orders.find(o => o.id === id);
+      if(order) { order.status = status; saveState(); renderAdminOrders(); showToast('Statut mis à jour'); }
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(o => o.id !== id);
+      saveState();
+      renderAdminOrders();
+    }
+
+    // Escape simple HTML for injection safety in rendering (client-side)
+    function escapeHtml(unsafe) {
+      return String(unsafe).replace(/[&<>"']/g, function (m) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[m];
+      });
+    }
+
+    // Generate 15 Reviews dynamically
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    const comments = ["Excellente nourriture!", "Le sushi est très frais.", "Service rapide et ambiance magnifique.", "La pizza est incroyable!", "Je recommande vivement ce restaurant."];
+    reviewsGrid.innerHTML = '';
+    for(let i = 0; i < 15; i++) {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = `<div class="stars">★★★★★</div><p>"${comments[i % comments.length]}"</p><small style="color:#888;">- Client Client_${i+1}</small>`;
+      reviewsGrid.appendChild(card);
+    }
+
+    // initialize UI on load
+    renderAdminOrders();
+    updateCartCount();
+
+    // Small accessibility improvement: focus trap would be required for production.
+    // NOTE: For real deployments add server-side validation and authentication for admin.
+  </script>
+</body>
+</html>
