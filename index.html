@@ -207,6 +207,14 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    const SUPABASE_URL = "https://kpfytfuorlscmdpiigec.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_auqO69JCUsuru_03lGyJPA_f3eeyc8b";
+
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
     // Data (server-side would be better for real app)
     const MENU_ITEMS = [
       { id: 'viande', title: 'Viande Grillée', price: 300, images: ['https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80','https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80'], img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80' },
